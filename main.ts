@@ -1,5 +1,5 @@
 // Drama Queen Houseplant — make.fun entry
-// Writes the single most dramatic line an unwatered houseplant could say
+// Writes the single most dramatic line a long-unwatered houseplant could say
 // to /output/entry.txt. Node 22, stdlib only, no network, no dependencies.
 
 import { mkdirSync, writeFileSync } from "node:fs";
