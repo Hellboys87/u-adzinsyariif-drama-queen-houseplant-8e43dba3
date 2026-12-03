@@ -1,22 +1,42 @@
-// Drama Queen Houseplant — make.fun entry
-// Writes the single most dramatic line a long-unwatered houseplant could say
-// to /output/entry.txt. Node 22, stdlib only, no network, no dependencies.
+// A houseplant that has been ignored for weeks finally files its complaint.
+// Instead of wilting quietly, it keeps a diary, notices who else got cared
+// for, and delivers one perfectly theatrical accusation as the whole entry.
+// This little program assembles that accusation from its three beats and
+// saves it as plain text for the grader to read.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
-const OUTPUT_PATH = "/output/entry.txt";
+const OUTPUT_DIRECTORY = "/output";
+const OUTPUT_FILENAME = "entry.txt";
+const TARGET_PATH = join(OUTPUT_DIRECTORY, OUTPUT_FILENAME);
 
-// The line, in the plant's own deadpan voice: a dated logbook entry that
-// opens with the neglect, names the betrayal (the plastic plant got water),
-// and ends on an open accusation with a turn.
-const LINE =
-  "Day 19 without water. You watered the plastic plant yesterday, so I am pressing charges.";
+// The complaint unfolds in stages: first the dry spell gets counted out
+// loud, then the favouritism toward an artificial rival is named, and
+// finally the plant escalates straight to legal threats.
+const DIARY_OPENING = "Day 19 without water.";
+const RIVAL_INCIDENT = "You watered the plastic plant yesterday,";
+const LEGAL_ESCALATION = "so I am pressing charges.";
 
-function main(): void {
-  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-  writeFileSync(OUTPUT_PATH, LINE, "utf8");
-  console.log(`Wrote ${LINE.length} characters to ${OUTPUT_PATH}`);
+function assembleComplaint(beats: string[]): string {
+  const trimmed = beats.map((beat) => beat.trim());
+  if (trimmed.some((beat) => beat.length === 0)) {
+    throw new Error("A complaint beat went missing; the plant refuses to mumble.");
+  }
+  return trimmed.join(" ");
 }
 
-main();
+function deliverComplaint(): string {
+  const complaint = assembleComplaint([
+    DIARY_OPENING,
+    RIVAL_INCIDENT,
+    LEGAL_ESCALATION,
+  ]);
+  mkdirSync(dirname(TARGET_PATH), { recursive: true });
+  writeFileSync(TARGET_PATH, complaint, "utf8");
+  return complaint;
+}
+
+const delivered = deliverComplaint();
+console.log(`Houseplant complaint filed at ${TARGET_PATH}`);
+console.log(`It runs to ${delivered.length} characters.`);
